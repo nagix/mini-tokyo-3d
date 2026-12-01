@@ -14938,7 +14938,7 @@
 		"Keisei.Chiba.ChibaChuo"
 	],
 	"nt": [
-		"Keisei.Chiba.909F.Weekday"
+		"Keisei.Chiba.809F.Weekday"
 	],
 	"tt": [{
 		"s": "Keisei.Matsudo.Matsudo",
@@ -23234,17 +23234,17 @@
 		"a": "00:44"
 	}]
 }, {
-	"id": "Keisei.Matsudo.725.Weekday",
-	"t": "Keisei.Matsudo.725",
+	"id": "Keisei.Matsudo.601.Weekday",
+	"t": "Keisei.Matsudo.601",
 	"r": "Keisei.Matsudo",
-	"n": "725",
+	"n": "601",
 	"y": "Keisei.Local",
 	"d": "Outbound",
 	"os": [
 		"Keisei.Matsudo.Matsudo"
 	],
 	"ds": [
-		"Keisei.Matsudo.Kunugiyama"
+		"Keisei.Matsudo.ShinKamagaya"
 	],
 	"tt": [{
 		"s": "Keisei.Matsudo.Matsudo",
@@ -23272,13 +23272,20 @@
 		"d": "00:37"
 	}, {
 		"s": "Keisei.Matsudo.Kunugiyama",
-		"a": "00:38"
+		"a": "00:38",
+		"d": "00:38"
+	}, {
+		"s": "Keisei.Matsudo.KitaHatsutomi",
+		"d": "00:41"
+	}, {
+		"s": "Keisei.Matsudo.ShinKamagaya",
+		"a": "00:42"
 	}]
 }, {
-	"id": "Keisei.Matsudo.727.Weekday",
-	"t": "Keisei.Matsudo.727",
+	"id": "Keisei.Matsudo.725.Weekday",
+	"t": "Keisei.Matsudo.725",
 	"r": "Keisei.Matsudo",
-	"n": "727",
+	"n": "725",
 	"y": "Keisei.Local",
 	"d": "Outbound",
 	"os": [
@@ -43218,51 +43225,58 @@
 		"a": "00:44"
 	}]
 }, {
-	"id": "Keisei.Matsudo.711.SaturdayHoliday",
-	"t": "Keisei.Matsudo.711",
+	"id": "Keisei.Matsudo.601.SaturdayHoliday",
+	"t": "Keisei.Matsudo.601",
 	"r": "Keisei.Matsudo",
-	"n": "711",
+	"n": "601",
 	"y": "Keisei.Local",
 	"d": "Outbound",
 	"os": [
 		"Keisei.Matsudo.Matsudo"
 	],
 	"ds": [
-		"Keisei.Matsudo.Kunugiyama"
+		"Keisei.Matsudo.ShinKamagaya"
 	],
 	"tt": [{
 		"s": "Keisei.Matsudo.Matsudo",
-		"d": "00:23"
+		"d": "00:24"
 	}, {
 		"s": "Keisei.Matsudo.Kamihongo",
-		"d": "00:25"
-	}, {
-		"s": "Keisei.Matsudo.MatsudoShinden",
 		"d": "00:26"
 	}, {
-		"s": "Keisei.Matsudo.Minoridai",
-		"d": "00:28"
+		"s": "Keisei.Matsudo.MatsudoShinden",
+		"d": "00:27"
 	}, {
-		"s": "Keisei.Matsudo.Yabashira",
+		"s": "Keisei.Matsudo.Minoridai",
 		"d": "00:29"
 	}, {
+		"s": "Keisei.Matsudo.Yabashira",
+		"d": "00:30"
+	}, {
 		"s": "Keisei.Matsudo.Tokiwadaira",
-		"d": "00:32"
+		"d": "00:33"
 	}, {
 		"s": "Keisei.Matsudo.Goko",
-		"d": "00:34"
+		"d": "00:35"
 	}, {
 		"s": "Keisei.Matsudo.Motoyama",
-		"d": "00:36"
+		"d": "00:37"
 	}, {
 		"s": "Keisei.Matsudo.Kunugiyama",
-		"a": "00:37"
+		"a": "00:38",
+		"d": "00:38"
+	}, {
+		"s": "Keisei.Matsudo.KitaHatsutomi",
+		"d": "00:41"
+	}, {
+		"s": "Keisei.Matsudo.ShinKamagaya",
+		"a": "00:42"
 	}]
 }, {
-	"id": "Keisei.Matsudo.713.SaturdayHoliday",
-	"t": "Keisei.Matsudo.713",
+	"id": "Keisei.Matsudo.711.SaturdayHoliday",
+	"t": "Keisei.Matsudo.711",
 	"r": "Keisei.Matsudo",
-	"n": "713",
+	"n": "711",
 	"y": "Keisei.Local",
 	"d": "Outbound",
 	"os": [

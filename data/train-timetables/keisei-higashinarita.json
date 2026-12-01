@@ -51,10 +51,10 @@
 		"a": "06:23"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.663K.Weekday",
-	"t": "Keisei.HigashiNarita.663K",
+	"id": "Keisei.HigashiNarita.661K.Weekday",
+	"t": "Keisei.HigashiNarita.661K",
 	"r": "Keisei.HigashiNarita",
-	"n": "663K",
+	"n": "661K",
 	"y": "Keisei.Local",
 	"d": "Outbound",
 	"os": [
@@ -64,10 +64,10 @@
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"pt": [
-		"Keisei.Main.663K.Weekday"
+		"Keisei.Main.661K.Weekday"
 	],
 	"nt": [
-		"Shibayama.Shibayama.663K.Weekday"
+		"Shibayama.Shibayama.661K.Weekday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
@@ -711,10 +711,10 @@
 		"a": "21:00"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.1961K.Weekday",
-	"t": "Keisei.HigashiNarita.1961K",
+	"id": "Keisei.HigashiNarita.1959K.Weekday",
+	"t": "Keisei.HigashiNarita.1959K",
 	"r": "Keisei.HigashiNarita",
-	"n": "1961K",
+	"n": "1959K",
 	"y": "Keisei.LimitedExpress",
 	"d": "Outbound",
 	"os": [
@@ -724,10 +724,10 @@
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"pt": [
-		"Keisei.Main.1961K.Weekday"
+		"Keisei.Main.1959K.Weekday"
 	],
 	"nt": [
-		"Shibayama.Shibayama.1961K.Weekday"
+		"Shibayama.Shibayama.1959K.Weekday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
@@ -841,10 +841,10 @@
 		"a": "06:52"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.762K.Weekday",
-	"t": "Keisei.HigashiNarita.762K",
+	"id": "Keisei.HigashiNarita.760K.Weekday",
+	"t": "Keisei.HigashiNarita.760K",
 	"r": "Keisei.HigashiNarita",
-	"n": "762K",
+	"n": "760K",
 	"y": "Keisei.RapidLimitedExpress",
 	"d": "Inbound",
 	"os": [
@@ -854,10 +854,10 @@
 		"Toei.Asakusa.NishiMagome"
 	],
 	"pt": [
-		"Shibayama.Shibayama.762K.Weekday"
+		"Shibayama.Shibayama.760K.Weekday"
 	],
 	"nt": [
-		"Keisei.Main.762K.Weekday"
+		"Keisei.Main.760K.Weekday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -1408,10 +1408,10 @@
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"d": "19:48"
+		"d": "19:47"
 	}, {
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"a": "19:54"
+		"a": "19:53"
 	}]
 }, {
 	"id": "Keisei.HigashiNarita.2054K.Weekday",
@@ -1486,10 +1486,10 @@
 		"a": "21:40"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.2260K.Weekday",
-	"t": "Keisei.HigashiNarita.2260K",
+	"id": "Keisei.HigashiNarita.2258K.Weekday",
+	"t": "Keisei.HigashiNarita.2258K",
 	"r": "Keisei.HigashiNarita",
-	"n": "2260K",
+	"n": "2258K",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -1499,7 +1499,7 @@
 		"Keisei.HigashiNarita.KeiseiNarita"
 	],
 	"pt": [
-		"Shibayama.Shibayama.2260K.Weekday"
+		"Shibayama.Shibayama.2258K.Weekday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2013,50 +2013,56 @@
 		"a": "16:30"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.1643.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.1643",
+	"id": "Keisei.HigashiNarita.16A05.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.16A05",
 	"r": "Keisei.HigashiNarita",
-	"n": "1643",
-	"y": "Keisei.Local",
+	"n": "16A05",
+	"y": "Keisei.RapidLimitedExpress",
 	"d": "Outbound",
 	"os": [
-		"Keisei.HigashiNarita.KeiseiNarita"
+		"Keisei.Main.KeiseiUeno"
 	],
 	"ds": [
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
+	"pt": [
+		"Keisei.Main.16A05.SaturdayHoliday"
+	],
 	"nt": [
-		"Shibayama.Shibayama.1643.SaturdayHoliday"
+		"Shibayama.Shibayama.16A05.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"d": "17:05"
+		"d": "17:10"
 	}, {
 		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"a": "17:10"
+		"a": "17:16"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.1743.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.1743",
+	"id": "Keisei.HigashiNarita.16A07.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.16A07",
 	"r": "Keisei.HigashiNarita",
-	"n": "1743",
-	"y": "Keisei.Local",
+	"n": "16A07",
+	"y": "Keisei.RapidLimitedExpress",
 	"d": "Outbound",
 	"os": [
-		"Keisei.HigashiNarita.KeiseiNarita"
+		"Keisei.Main.KeiseiUeno"
 	],
 	"ds": [
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
+	"pt": [
+		"Keisei.Main.16A07.SaturdayHoliday"
+	],
 	"nt": [
-		"Shibayama.Shibayama.1743.SaturdayHoliday"
+		"Shibayama.Shibayama.16A07.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"d": "17:43"
+		"d": "17:50"
 	}, {
 		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"a": "17:49"
+		"a": "17:56"
 	}]
 }, {
 	"id": "Keisei.HigashiNarita.17A01.SaturdayHoliday",
@@ -2079,43 +2085,17 @@
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"d": "18:31"
+		"d": "18:30"
 	}, {
 		"s": "Keisei.HigashiNarita.HigashiNarita",
 		"a": "18:36"
-	}]
-}, {
-	"id": "Keisei.HigashiNarita.1673K.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.1673K",
-	"r": "Keisei.HigashiNarita",
-	"n": "1673K",
-	"y": "Keisei.Rapid",
-	"d": "Outbound",
-	"os": [
-		"Keikyu.Airport.HanedaAirportTerminal1and2"
-	],
-	"ds": [
-		"Shibayama.Shibayama.ShibayamaChiyoda"
-	],
-	"pt": [
-		"Keisei.Main.1673K.SaturdayHoliday"
-	],
-	"nt": [
-		"Shibayama.Shibayama.1673K.SaturdayHoliday"
-	],
-	"tt": [{
-		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"d": "19:01"
-	}, {
-		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"a": "19:06"
 	}]
 }, {
 	"id": "Keisei.HigashiNarita.18A03.SaturdayHoliday",
 	"t": "Keisei.HigashiNarita.18A03",
 	"r": "Keisei.HigashiNarita",
 	"n": "18A03",
-	"y": "Keisei.Rapid",
+	"y": "Keisei.RapidLimitedExpress",
 	"d": "Outbound",
 	"os": [
 		"Keisei.Main.KeiseiUeno"
@@ -2131,16 +2111,42 @@
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"d": "19:41"
+		"d": "19:10"
 	}, {
 		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"a": "19:46"
+		"a": "19:16"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.18A05.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.18A05",
+	"id": "Keisei.HigashiNarita.1751K.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.1751K",
 	"r": "Keisei.HigashiNarita",
-	"n": "18A05",
+	"n": "1751K",
+	"y": "Keisei.Rapid",
+	"d": "Outbound",
+	"os": [
+		"Keikyu.Airport.HanedaAirportTerminal1and2"
+	],
+	"ds": [
+		"Shibayama.Shibayama.ShibayamaChiyoda"
+	],
+	"pt": [
+		"Keisei.Main.1751K.SaturdayHoliday"
+	],
+	"nt": [
+		"Shibayama.Shibayama.1751K.SaturdayHoliday"
+	],
+	"tt": [{
+		"s": "Keisei.HigashiNarita.KeiseiNarita",
+		"d": "19:40"
+	}, {
+		"s": "Keisei.HigashiNarita.HigashiNarita",
+		"a": "19:45"
+	}]
+}, {
+	"id": "Keisei.HigashiNarita.18A09.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.18A09",
+	"r": "Keisei.HigashiNarita",
+	"n": "18A09",
 	"y": "Keisei.Rapid",
 	"d": "Outbound",
 	"os": [
@@ -2150,10 +2156,10 @@
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"pt": [
-		"Keisei.Main.18A05.SaturdayHoliday"
+		"Keisei.Main.18A09.SaturdayHoliday"
 	],
 	"nt": [
-		"Shibayama.Shibayama.18A05.SaturdayHoliday"
+		"Shibayama.Shibayama.18A09.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
@@ -2189,10 +2195,10 @@
 		"a": "20:59"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.20A21.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.20A21",
+	"id": "Keisei.HigashiNarita.20A23.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.20A23",
 	"r": "Keisei.HigashiNarita",
-	"n": "20A21",
+	"n": "20A23",
 	"y": "Keisei.Rapid",
 	"d": "Outbound",
 	"os": [
@@ -2202,10 +2208,10 @@
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"pt": [
-		"Keisei.Main.20A21.SaturdayHoliday"
+		"Keisei.Main.20A23.SaturdayHoliday"
 	],
 	"nt": [
-		"Shibayama.Shibayama.20A21.SaturdayHoliday"
+		"Shibayama.Shibayama.20A23.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
@@ -2215,10 +2221,10 @@
 		"a": "21:39"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.2043.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.2043",
+	"id": "Keisei.HigashiNarita.2025.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.2025",
 	"r": "Keisei.HigashiNarita",
-	"n": "2043",
+	"n": "2025",
 	"y": "Keisei.Local",
 	"d": "Outbound",
 	"os": [
@@ -2228,23 +2234,23 @@
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"pt": [
-		"Keisei.Main.2043.SaturdayHoliday"
+		"Keisei.Main.2025.SaturdayHoliday"
 	],
 	"nt": [
-		"Shibayama.Shibayama.2043.SaturdayHoliday"
+		"Shibayama.Shibayama.2025.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"d": "22:08"
+		"d": "22:07"
 	}, {
 		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"a": "22:14"
+		"a": "22:13"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.21A29.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.21A29",
+	"id": "Keisei.HigashiNarita.21A05.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.21A05",
 	"r": "Keisei.HigashiNarita",
-	"n": "21A29",
+	"n": "21A05",
 	"y": "Keisei.LimitedExpress",
 	"d": "Outbound",
 	"os": [
@@ -2254,10 +2260,10 @@
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"pt": [
-		"Keisei.Main.21A29.SaturdayHoliday"
+		"Keisei.Main.21A05.SaturdayHoliday"
 	],
 	"nt": [
-		"Shibayama.Shibayama.21A29.SaturdayHoliday"
+		"Shibayama.Shibayama.21A05.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
@@ -2722,10 +2728,10 @@
 		"a": "16:56"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.1742.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.1742",
+	"id": "Keisei.HigashiNarita.17A04.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.17A04",
 	"r": "Keisei.HigashiNarita",
-	"n": "1742",
+	"n": "17A04",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -2735,7 +2741,7 @@
 		"Keisei.HigashiNarita.KeiseiNarita"
 	],
 	"pt": [
-		"Shibayama.Shibayama.1742.SaturdayHoliday"
+		"Shibayama.Shibayama.17A04.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2745,23 +2751,23 @@
 		"a": "17:36"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.1842.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.1842",
+	"id": "Keisei.HigashiNarita.18A06.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.18A06",
 	"r": "Keisei.HigashiNarita",
-	"n": "1842",
-	"y": "Keisei.Local",
+	"n": "18A06",
+	"y": "Keisei.Rapid",
 	"d": "Inbound",
 	"os": [
 		"Shibayama.Shibayama.ShibayamaChiyoda"
 	],
 	"ds": [
-		"Keisei.Main.KeiseiUeno"
+		"Keisei.Main.KeiseiTakasago"
 	],
 	"pt": [
-		"Shibayama.Shibayama.1842.SaturdayHoliday"
+		"Shibayama.Shibayama.18A06.SaturdayHoliday"
 	],
 	"nt": [
-		"Keisei.Main.1842.SaturdayHoliday"
+		"Keisei.Main.18A06.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2794,10 +2800,10 @@
 		"a": "18:59"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.1972K.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.1972K",
+	"id": "Keisei.HigashiNarita.19A02.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.19A02",
 	"r": "Keisei.HigashiNarita",
-	"n": "1972K",
+	"n": "19A02",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -2807,20 +2813,20 @@
 		"Keisei.HigashiNarita.KeiseiNarita"
 	],
 	"pt": [
-		"Shibayama.Shibayama.1972K.SaturdayHoliday"
+		"Shibayama.Shibayama.19A02.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
-		"d": "19:31"
+		"d": "19:33"
 	}, {
 		"s": "Keisei.HigashiNarita.KeiseiNarita",
-		"a": "19:37"
+		"a": "19:39"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.2060K.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.2060K",
+	"id": "Keisei.HigashiNarita.2050K.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.2050K",
 	"r": "Keisei.HigashiNarita",
-	"n": "2060K",
+	"n": "2050K",
 	"y": "Keisei.Rapid",
 	"d": "Inbound",
 	"os": [
@@ -2830,10 +2836,10 @@
 		"Keisei.Main.KeiseiTakasago"
 	],
 	"pt": [
-		"Shibayama.Shibayama.2060K.SaturdayHoliday"
+		"Shibayama.Shibayama.2050K.SaturdayHoliday"
 	],
 	"nt": [
-		"Keisei.Main.2060K.SaturdayHoliday"
+		"Keisei.Main.2050K.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2843,10 +2849,10 @@
 		"a": "20:17"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.20A04.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.20A04",
+	"id": "Keisei.HigashiNarita.20A08.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.20A08",
 	"r": "Keisei.HigashiNarita",
-	"n": "20A04",
+	"n": "20A08",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -2856,10 +2862,10 @@
 		"Keisei.Main.Sogosando"
 	],
 	"pt": [
-		"Shibayama.Shibayama.20A04.SaturdayHoliday"
+		"Shibayama.Shibayama.20A08.SaturdayHoliday"
 	],
 	"nt": [
-		"Keisei.Main.20A04.SaturdayHoliday"
+		"Keisei.Main.20A08.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2895,10 +2901,10 @@
 		"a": "21:30"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.21A20.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.21A20",
+	"id": "Keisei.HigashiNarita.21A22.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.21A22",
 	"r": "Keisei.HigashiNarita",
-	"n": "21A20",
+	"n": "21A22",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -2908,7 +2914,7 @@
 		"Keisei.HigashiNarita.KeiseiNarita"
 	],
 	"pt": [
-		"Shibayama.Shibayama.21A20.SaturdayHoliday"
+		"Shibayama.Shibayama.21A22.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2918,10 +2924,10 @@
 		"a": "22:01"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.2242.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.2242",
+	"id": "Keisei.HigashiNarita.2224.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.2224",
 	"r": "Keisei.HigashiNarita",
-	"n": "2242",
+	"n": "2224",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -2931,7 +2937,7 @@
 		"Keisei.HigashiNarita.KeiseiNarita"
 	],
 	"pt": [
-		"Shibayama.Shibayama.2242.SaturdayHoliday"
+		"Shibayama.Shibayama.2224.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
@@ -2941,10 +2947,10 @@
 		"a": "22:34"
 	}]
 }, {
-	"id": "Keisei.HigashiNarita.22A28.SaturdayHoliday",
-	"t": "Keisei.HigashiNarita.22A28",
+	"id": "Keisei.HigashiNarita.22A04.SaturdayHoliday",
+	"t": "Keisei.HigashiNarita.22A04",
 	"r": "Keisei.HigashiNarita",
-	"n": "22A28",
+	"n": "22A04",
 	"y": "Keisei.Local",
 	"d": "Inbound",
 	"os": [
@@ -2954,7 +2960,7 @@
 		"Keisei.HigashiNarita.KeiseiNarita"
 	],
 	"pt": [
-		"Shibayama.Shibayama.22A28.SaturdayHoliday"
+		"Shibayama.Shibayama.22A04.SaturdayHoliday"
 	],
 	"tt": [{
 		"s": "Keisei.HigashiNarita.HigashiNarita",
