@@ -427,15 +427,15 @@ export default class extends Evented {
     }
 
     /**
-     * Returns the ID of the train or flight being tracked, or the IDs of the selected
-     * stations.
-     * @returns {string | Array<string>} The ID of the train or flight being tracked, or
-     *     the IDs of the selected stations
+     * Returns the ID of the train or flight being tracked, the IDs of the selected
+     * stations, or the ID of the selected railway.
+     * @returns {string | Array<string>} The ID of the train or flight being tracked, the
+     *     IDs of the selected stations, or the ID of the selected railway
      */
     getSelection() {
         const trackedObject = this.trackedObject;
 
-        if (isVehicle(trackedObject)) {
+        if (isVehicle(trackedObject) || isRailway(trackedObject)) {
             return trackedObject.id;
         } else if (isStation(trackedObject)) {
             return trackedObject.stations;
@@ -443,18 +443,23 @@ export default class extends Evented {
     }
 
     /**
-     * Sets the ID of the train or flight you want to track, or the station to select.
-     * @param {string} id - ID of the train or flight to be tracked, or the station to
-     *     be selected
+     * Sets the ID of the train or flight you want to track, or the station or railway
+     * to select.
+     * @param {string} id - ID of the train or flight to be tracked, or the station or
+     *     railway to be selected
      * @returns {Map} Returns itself to allow for method chaining
      */
     setSelection(id) {
         const me = this,
             selection = helpers.removePrefix(id),
             station = me.stations.get(selection);
+        let railway;
 
         if (station) {
             me.trackObject(me.stationGroupLookup.get(station.group));
+            delete me.initialSelection;
+        } else if ((railway = me.railways.get(selection))) {
+            me.trackObject(railway);
             delete me.initialSelection;
         } else if (!selection.match(/NRT|HND/)) {
             if (me.trainLoaded) {
