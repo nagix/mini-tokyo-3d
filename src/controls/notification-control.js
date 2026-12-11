@@ -44,6 +44,8 @@ export default class {
     //     becomes (or stops being) the selected one. deselect() lets the
     //     module collapse itself in response to its own content, e.g. a list
     //     item's click.
+    //   onRemove() - optional, called when this module is unregistered, to
+    //     clean up anything it set up itself outside container in onAdd().
     add(module) {
         const me = this;
 
@@ -55,7 +57,8 @@ export default class {
     }
 
     remove(id) {
-        const me = this;
+        const me = this,
+            module = me._modules.get(id);
 
         if (me._selected === id) {
             me._deselect();
@@ -68,6 +71,9 @@ export default class {
             ui.item.parentNode.removeChild(ui.item);
             ui.content.parentNode.removeChild(ui.content);
             me._ui.delete(id);
+        }
+        if (module && typeof module.onRemove === 'function') {
+            module.onRemove();
         }
 
         return me;
