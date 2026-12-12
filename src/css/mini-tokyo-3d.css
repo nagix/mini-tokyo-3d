@@ -281,9 +281,9 @@
     height: calc(100% - 63px);
     overflow: auto;
     overscroll-behavior: contain;
-    animation: notification-body-open 300ms;
+    animation: overflow-open 300ms;
 }
-@keyframes notification-body-open {
+@keyframes overflow-open {
     0%, 99% {
         overflow: hidden;
     }
@@ -448,6 +448,13 @@
     overflow: auto;
     overscroll-behavior: contain;
     line-height: 130%;
+}
+.mini-tokyo-3d .panel:not(.closed):not(.collapsed) #panel-body {
+    animation: overflow-open 300ms;
+}
+.mini-tokyo-3d .panel.closed #panel-body,
+.mini-tokyo-3d .panel.collapsed #panel-body {
+    overflow: hidden;
 }
 .mini-tokyo-3d #panel-content {
     position: relative;
@@ -1416,7 +1423,8 @@
     .mini-tokyo-3d .mapboxgl-ctrl-search {
         transition: none;
     }
-    .mini-tokyo-3d .notification-ctrl.selected .notification-body {
+    .mini-tokyo-3d .notification-ctrl.selected .notification-body,
+    .mini-tokyo-3d .panel:not(.closed):not(.collapsed) #panel-body {
         animation: none;
     }
 }
