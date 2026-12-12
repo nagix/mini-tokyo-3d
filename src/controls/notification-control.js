@@ -1,4 +1,6 @@
-import {createElement} from '../helpers/helpers';
+import {createElement, includes} from '../helpers/helpers';
+
+const isWindows = includes(navigator.userAgent, 'Windows');
 
 const BOTTOM_MARGIN = 37;
 const MIN_HEIGHT = 74;
@@ -92,7 +94,7 @@ export default class {
 
         me._element = createElement('div', {className: 'notification-ctrl'}, me._container);
         me._buttons = createElement('div', {className: 'notification-buttons'}, me._element);
-        me._body = createElement('div', {className: 'notification-body'}, me._element);
+        me._body = createElement('div', {className: isWindows ? 'notification-body windows' : 'notification-body'}, me._element);
         me._element.style.height = `${MIN_HEIGHT}px`;
 
         for (const module of me._modules.values()) {
