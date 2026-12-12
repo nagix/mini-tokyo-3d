@@ -2020,7 +2020,8 @@ export default class extends Evented {
             complete: () => {
                 delete me.viewAnimationID;
             },
-            duration: 1000
+            // Not 0, to avoid dividing by zero in the callback
+            duration: helpers.prefersReducedMotion() ? 1 : 1000
         });
     }
 
@@ -3417,7 +3418,7 @@ export default class extends Evented {
             }
 
             map.getCanvas().style.cursor = 'pointer';
-            me.popup = new AnimatedPopup({
+            me.popup = new AnimatedPopup(helpers.withReducedMotion({
                 className: helpers.isTouchDevice() ? 'popup-object popup-touch' : 'popup-object',
                 closeButton: false,
                 closeOnClick: false,
@@ -3430,7 +3431,7 @@ export default class extends Evented {
                     duration: 300,
                     easing: 'easeOutBack'
                 }
-            });
+            }));
             me.updatePopup({setHTML: true, addToMap: true});
         }
         me.updateAdTrainPopup();
@@ -3646,7 +3647,7 @@ export default class extends Evented {
 
         const ad = train.ad;
 
-        train.popup = new AnimatedPopup({
+        train.popup = new AnimatedPopup(helpers.withReducedMotion({
             className: 'popup-ad-cars',
             closeButton: false,
             closeOnClick: false,
@@ -3654,7 +3655,7 @@ export default class extends Evented {
                 top: [0, 10],
                 bottom: [0, -30]
             }
-        });
+        }));
         train.popup.setHTML(`<span style="color: ${ad.textcolor};">${ad.title[me.lang]}</span>`);
         adTrains.add(train);
         me.updateObjectPosition(train);
@@ -3703,11 +3704,11 @@ export default class extends Evented {
                     icons = facilities.map(facility => `<span class="exit-${facility}-small-icon"></span>`).join(''),
                     listener = () => {
                         me.exitPopups[index] = setTimeout(() => {
-                            const popup = new AnimatedPopup({
+                            const popup = new AnimatedPopup(helpers.withReducedMotion({
                                 className: 'popup-exit',
                                 closeButton: false,
                                 closeOnClick: false
-                            });
+                            }));
 
                             popup.setLngLat(coord)
                                 .setHTML(icons + me.getLocalizedPOITitle(poi))

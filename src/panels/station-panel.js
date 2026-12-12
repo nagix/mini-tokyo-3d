@@ -2,7 +2,7 @@ import AnimatedPopup from 'mapbox-gl-animated-popup';
 import Swiper from 'swiper';
 import {Pagination} from 'swiper/modules';
 import configs from '../configs';
-import {createElement, getTimeOffset, getTimeString, includes, loadJSON} from '../helpers/helpers';
+import {createElement, getTimeOffset, getTimeString, includes, loadJSON, prefersReducedMotion, withReducedMotion} from '../helpers/helpers';
 import {emptyFeatureCollection, featureFilter} from '../helpers/helpers-geojson';
 import {getBounds, setLayerProps} from '../helpers/helpers-mapbox';
 import Panel from './panel';
@@ -561,6 +561,7 @@ export default class extends Panel {
 
             me._swiper = new Swiper('.swiper', {
                 modules: [Pagination],
+                speed: prefersReducedMotion() ? 0 : 300,
                 pagination: {
                     el: '.swiper-pagination',
                     clickable: true
@@ -687,11 +688,11 @@ export default class extends Panel {
 
         me.popups = stationIDs.map((id, index) => {
             return setTimeout(() => {
-                const popup = new AnimatedPopup({
+                const popup = new AnimatedPopup(withReducedMotion({
                     className: 'popup-route',
                     closeButton: false,
                     closeOnClick: false
-                });
+                }));
 
                 popup.setLngLat(map.stations.get(id).coord)
                     .setHTML(index === 0 ? dict['from-station'] : index === stationIDs.length - 1 ? dict['to-station'] : `${dict['transfer']}${index}`)

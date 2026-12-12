@@ -30,3 +30,21 @@
     animation-fill-mode: both;
     display: inline-block;
 }
+@keyframes fade {
+    0% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 0.3;
+    }
+    80% {
+        opacity: 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ball-pulse > div:nth-child(1),
+    .ball-pulse > div:nth-child(2),
+    .ball-pulse > div:nth-child(3) {
+        animation-name: fade;
+    }
+}

@@ -291,14 +291,6 @@
         overflow: auto;
     }
 }
-@media (prefers-reduced-motion: reduce) {
-    .mini-tokyo-3d .notification-ctrl {
-        transition: none;
-    }
-    .mini-tokyo-3d .notification-ctrl.selected .notification-body {
-        animation: none;
-    }
-}
 .mini-tokyo-3d .notification-module {
     padding: 1px 10px;
     overflow: hidden;
@@ -1413,4 +1405,18 @@
 .mini-tokyo-3d .swiper-pagination-bullet {
     background-color: #fff;
     pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    .mini-tokyo-3d .loader-inner,
+    .mini-tokyo-3d .notification-ctrl,
+    .mini-tokyo-3d .share-panel,
+    .mini-tokyo-3d .notification,
+    .mini-tokyo-3d .panel,
+    .mini-tokyo-3d .modal-panel-background,
+    .mini-tokyo-3d .mapboxgl-ctrl-search {
+        transition: none;
+    }
+    .mini-tokyo-3d .notification-ctrl.selected .notification-body {
+        animation: none;
+    }
 }

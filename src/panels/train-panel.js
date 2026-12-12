@@ -1,4 +1,4 @@
-import {getTimeString, lerp} from '../helpers/helpers';
+import {getTimeString, lerp, pulse} from '../helpers/helpers';
 import Panel from './panel';
 
 export default class extends Panel {
@@ -106,7 +106,7 @@ export default class extends Panel {
                 curr = timetableOffsets[index],
                 next = train.arrivalStation ? timetableOffsets[index + 1] : curr,
                 y = lerp(curr, next, train._t),
-                p = performance.now() % 1500 / 1500;
+                p = pulse();
 
             container.querySelector('#train-mark').innerHTML =
                 `<circle cx="22" cy="${y}" r="${7 + p * 15}" fill="#ffffff" opacity="${1 - p}" />` +

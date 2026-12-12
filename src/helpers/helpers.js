@@ -14,6 +14,25 @@ export function isTouchDevice() {
     return touchDevice;
 }
 
+let reducedMotionQuery;
+
+export function prefersReducedMotion() {
+    reducedMotionQuery = reducedMotionQuery || window.matchMedia('(prefers-reduced-motion: reduce)');
+    return reducedMotionQuery.matches;
+}
+
+// Returns the options of an AnimatedPopup with its animations turned off if
+// the user prefers reduced motion.
+export function withReducedMotion(options) {
+    if (prefersReducedMotion()) {
+        return Object.assign({}, options, {
+            openingAnimation: {duration: 0},
+            closingAnimation: {duration: 0}
+        });
+    }
+    return options;
+}
+
 // Resolves a path relative to the location of the Mini Tokyo 3D bundle (via
 // import.meta.url) rather than the hosting page, so the bundled assets are
 // loaded from wherever the script itself is served (e.g. a CDN).
@@ -174,7 +193,15 @@ export function cleanKeys(obj) {
     return obj;
 }
 
+export function pulse() {
+    return prefersReducedMotion() ? 0.2 : performance.now() % 1500 / 1500;
+}
+
 export function blink() {
+    if (prefersReducedMotion()) {
+        return 1;
+    }
+
     const p = performance.now() % 1500 / 1500 * 2;
 
     return p < 1 ? p : 2 - p;

@@ -1,4 +1,4 @@
-import {isTouchDevice} from './helpers/helpers';
+import {isTouchDevice, withReducedMotion} from './helpers/helpers';
 import Popup from 'mapbox-gl-animated-popup';
 
 /**
@@ -7,7 +7,7 @@ import Popup from 'mapbox-gl-animated-popup';
 export default class {
 
     constructor() {
-        this._popup = new Popup({
+        this._popup = new Popup(withReducedMotion({
             className: isTouchDevice() ? 'popup-object popup-touch' : 'popup-object',
             closeButton: false,
             closeOnClick: false,
@@ -20,7 +20,7 @@ export default class {
                 duration: 300,
                 easing: 'easeOutBack'
             }
-        });
+        }));
     }
 
     /**
