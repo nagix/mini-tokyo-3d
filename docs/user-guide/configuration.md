@@ -66,4 +66,4 @@ It tracks the target train or airplane, smoothly and dynamically changing the di
 
 <img :src="$withBase('/images/about-panel.jpg')" style="width: 490px;"> <img :src="$withBase('/images/info-icon.jpg')" style="width: 59px; vertical-align: top;">
 
-Click or tap the information icon button to show application and data information. The last update time of static data and dynamic data is also displayed. Click or tap the “x” button in the top right corner of the panel or outside the panel to close the panel.
+Click or tap the information icon button to show application and data information. The last update time of static data and dynamic data is also displayed. Click or tap the “Photo credits” toggle to show the credits for the station and railway thumbnail photos shown throughout the application. Click or tap the “x” button in the top right corner of the panel or outside the panel to close the panel.

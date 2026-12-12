@@ -42,6 +42,10 @@ Name | Description
 **`name.zh-Hans`** | Name in Simplified Chinese
 **`name.zh-Hant`** | Name in Traditional Chinese
 
+### **`notificationModule`** ([`NotificationModuleInterface`](./notification-module.md))
+
+A module to register with the map's notification control, so the plugin can show its own entry in the notification list (e.g. an icon button that expands into the plugin's own content). If not specified, the plugin won't appear in the notification control.
+
 ### **`searchModes`** ([`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`)
 
 The plugin will be visible only in the search modes specified here. `'none'`, `'edit'` and `'route'` are supported. If not specified, it will be visible when the search panel is not displayed.

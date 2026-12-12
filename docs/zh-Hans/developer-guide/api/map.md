@@ -28,11 +28,12 @@ new Map(options: Object)
 **`options.lang`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | 表示语言的 [IETF 语言标签](https://zh.wikipedia.org/wiki/IETF%E8%AF%AD%E8%A8%80%E6%A0%87%E7%AD%BE)。省略时使用浏览器默认语言。目前支持 `'ja'`、`'en'`、`'ko'`、`'zh-Hans'`、`'zh-Hant'`、`'th'`、`'ne'`、`'pt-BR'`、`'fr'`、`'es'` 和 `'de'`。指定不支持的语言时使用 `'en'`。
 **`options.modeControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>默认值： `true` | 为 `true` 时，在地图上添加模式切换按钮。
 **`options.navigationControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>默认值： `true` | 为 `true` 时，在地图上添加导航按钮。
+**`options.notificationControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>默认值： `true` | 为 `true` 时，在地图上添加通知控件（例如当前延误或停运的铁路线路列表）。
 **`options.pitch`**<br>[`number`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)<br>默认值： `60` | 地图的初始倾斜角，相对于屏幕平面计算，单位为度（0–85）。省略时默认为 `60`。
 **`options.plugins`**<br>[`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`PluginInterface`](./plugin.md)`>` | 要添加的插件数组。每个插件都必须实现 [PluginInterface](./plugin.md)。
 **`options.searchControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>默认值： `true` | 为 `true` 时，在地图上添加搜索按钮。
 **`options.secrets`**<br>[`Secrets`](./secrets.md) | 用于存储获取数据时所用访问令牌的对象。
-**`options.selection`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | 要跟踪的列车或航班 ID，或者要选择的车站 ID。列车 ID 格式为 `'odpt.Train:<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'odpt.FlightInformationArrival:<运营商 ID>.<机场 ID>.<航班号>'` 或 `'odpt.FlightInformationDeparture:<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'odpt.Station:<运营商 ID>.<线路 ID>.<车站 ID>'`。可以省略 `'odpt.*:'` 部分。详细信息请参阅[公共交通开放数据中心 API 规范](https://developer.odpt.org)。
+**`options.selection`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | 要跟踪的列车或航班 ID，或者要选择的车站或线路 ID。列车 ID 格式为 `'odpt.Train:<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'odpt.FlightInformationArrival:<运营商 ID>.<机场 ID>.<航班号>'` 或 `'odpt.FlightInformationDeparture:<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'odpt.Station:<运营商 ID>.<线路 ID>.<车站 ID>'`；线路 ID 格式为 `'odpt.Railway:<运营商 ID>.<线路 ID>'`。可以省略 `'odpt.*:'` 部分。详细信息请参阅[公共交通开放数据中心 API 规范](https://developer.odpt.org)。
 **`options.trackingMode`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)<br>默认值： `'position'` | 初始跟踪模式。支持 `'position'`、`'back'`、`'topback'`、`'front'`、`'topfront'`、`'helicopter'`、`'drone'` 和 `'bird'`。
 **`options.zoom`**<br>[`number`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)<br>默认值： `14` | 地图的初始缩放级别。省略时默认为 `14`。
 
@@ -204,11 +205,11 @@ new Map(options: Object)
 
 ### **`getSelection()`**
 
-返回正在跟踪的列车或航班 ID，或者已选车站的 ID 数组。
+返回正在跟踪的列车或航班 ID、已选车站的 ID 数组，或者已选线路的 ID。
 
 #### 返回值
 
-[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`: 正在跟踪的列车或航班 ID，或者已选车站的 ID 数组。列车 ID 格式为 `'<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'<运营商 ID>.<线路 ID>.<车站 ID>'`。
+[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`: 正在跟踪的列车或航班 ID、已选车站的 ID 数组，或者已选线路的 ID。列车 ID 格式为 `'<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'<运营商 ID>.<线路 ID>.<车站 ID>'`；线路 ID 格式为 `'<运营商 ID>.<线路 ID>'`。
 
 ---
 
@@ -438,11 +439,11 @@ new Map(options: Object)
 
 ### **`setSelection(id)`**
 
-设置要跟踪的列车或航班 ID，或者要选择的车站 ID。列车 ID 格式为 `'odpt.Train:<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'odpt.FlightInformationArrival:<运营商 ID>.<机场 ID>.<航班号>'` 或 `'odpt.FlightInformationDeparture:<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'odpt.Station:<运营商 ID>.<线路 ID>.<车站 ID>'`。可以省略 `'odpt.*:'` 部分。详细信息请参阅[公共交通开放数据中心 API 规范](https://developer.odpt.org)。
+设置要跟踪的列车或航班 ID，或者要选择的车站或线路 ID。列车 ID 格式为 `'odpt.Train:<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'odpt.FlightInformationArrival:<运营商 ID>.<机场 ID>.<航班号>'` 或 `'odpt.FlightInformationDeparture:<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'odpt.Station:<运营商 ID>.<线路 ID>.<车站 ID>'`；线路 ID 格式为 `'odpt.Railway:<运营商 ID>.<线路 ID>'`。可以省略 `'odpt.*:'` 部分。详细信息请参阅[公共交通开放数据中心 API 规范](https://developer.odpt.org)。
 
 #### 参数
 
-**`id`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)) 要跟踪的列车或航班 ID，或者要选择的车站 ID。
+**`id`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)) 要跟踪的列车或航班 ID，或者要选择的车站或线路 ID。
 
 #### 返回值
 
@@ -558,13 +559,13 @@ new Map(options: Object)
 
 ### **`deselection`**
 
-当取消跟踪列车或飞机，或取消选择车站时触发。
+当取消跟踪列车或飞机，或取消选择车站或线路时触发。
 
 **类型** [`Object`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)
 
 #### 属性
 
-**`deselection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 取消跟踪的列车或航班 ID，或者取消选择的车站 ID 数组。列车 ID 格式为 `'<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'<运营商 ID>.<线路 ID>.<车站 ID>'`。
+**`deselection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 取消跟踪的列车或航班 ID、取消选择的车站 ID 数组，或者取消选择的线路 ID。列车 ID 格式为 `'<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'<运营商 ID>.<线路 ID>.<车站 ID>'`；线路 ID 格式为 `'<运营商 ID>.<线路 ID>'`。
 
 ---
 
@@ -771,13 +772,13 @@ new Map(options: Object)
 
 ### **`selection`**
 
-当开始跟踪列车或飞机，或选择车站时触发。
+当开始跟踪列车或飞机，或选择车站或线路时触发。
 
 **类型** [`Object`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)
 
 #### 属性
 
-**`selection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 开始跟踪的列车或航班 ID，或者已选车站的 ID 数组。列车 ID 格式为 `'<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'<运营商 ID>.<线路 ID>.<车站 ID>'`。
+**`selection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 开始跟踪的列车或航班 ID、已选车站的 ID 数组，或者已选线路的 ID。列车 ID 格式为 `'<运营商 ID>.<线路 ID>.<列车编号>'`；航班 ID 格式为 `'<运营商 ID>.<机场 ID>.<航班号>'`；车站 ID 格式为 `'<运营商 ID>.<线路 ID>.<车站 ID>'`；线路 ID 格式为 `'<运营商 ID>.<线路 ID>'`。
 
 ---
 

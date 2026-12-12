@@ -42,6 +42,10 @@
 **`name.zh-Hans`** | 簡体中国語の名前
 **`name.zh-Hant`** | 繁体中国語の名前
 
+### **`notificationModule`** ([`NotificationModuleInterface`](./notification-module.md))
+
+通知コントロールに登録するモジュールです。これにより、プラグインは通知一覧に自身の項目（展開するとプラグイン独自のコンテンツを表示するアイコンボタンなど）を表示できます。指定がない場合、プラグインは通知コントロールに表示されません。
+
 ### **`searchModes`** ([`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`)
 
 ここで指定された検索モードの時だけ、プラグインが表示されます。`'none'`、`'edit'`、`'route'` がサポートされています。指定がない場合は、検索パネルが表示されていない時に表示されます。

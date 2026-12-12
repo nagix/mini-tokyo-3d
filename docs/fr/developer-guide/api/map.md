@@ -28,11 +28,12 @@ Nom | Description
 **`options.lang`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [Étiquette d'identification de langues IETF](https://fr.wikipedia.org/wiki/Étiquette_d%27identification_de_langues_IETF) pour la langue. Si elle n'est pas spécifiée, la langue par défaut du navigateur est utilisée. Actuellement `'ja'`, `'en'`, `'ko'`, `'zh-Hans'`, `'zh-Hant'`, `'th'`, `'ne'`, `'pt-BR'`, `'fr'`, `'es'` et `'de'` sont pris en charge. Si une langue non prise en charge est spécifiée, alors `'en'` est utilisé.
 **`options.modeControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>par défaut : `true` | Si `true`, les boutons de changement de mode seront ajoutés à la carte.
 **`options.navigationControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>par défaut : `true` | Si `true`, les boutons de navigation seront ajoutés à la carte.
+**`options.notificationControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>par défaut : `true` | Si `true`, le contrôle de notification (par exemple la liste des lignes actuellement retardées ou suspendues) sera ajouté à la carte.
 **`options.pitch`**<br>[`number`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)<br>par défaut : `60` | L'inclinaison initiale de la carte, mesurée en degrés par rapport au plan de l'écran (0-85). S’il n’est pas spécifié, il sera par défaut `60`.
 **`options.plugins`**<br>[`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`PluginInterface`](./plugin.md)`>` | Une liste de plugins à ajouter. Chaque plugin doit implémenter [PluginInterface](./plugin.md).
 **`options.searchControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>par défaut : `true` | Si `true`, le bouton de recherche sera ajouté à la carte.
 **`options.secrets`**<br>[`Secrets`](./secrets.md) | Un objet pour stocker les jetons d'accès utilisés pour récupérer des données.
-**`options.selection`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | ID du train ou du vol à suivre, ou de la gare à sélectionner. L'ID du train est une chaîne au format `'odpt.Train:<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'odpt.FlightInformationArrival:<operator ID>.<airport ID>.<flight number>'` ou `'odpt.FlightInformationDeparture:<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'odpt.Station:<operator ID>.<railway ID>.<station ID>'`. La partie `'odpt.*:'` peut être omise. Pour plus de détails, consultez le [Public Transportation Open Data Center: API Specification](https://developer.odpt.org).
+**`options.selection`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | ID du train ou du vol à suivre, ou de la gare ou de la ligne à sélectionner. L'ID du train est une chaîne au format `'odpt.Train:<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'odpt.FlightInformationArrival:<operator ID>.<airport ID>.<flight number>'` ou `'odpt.FlightInformationDeparture:<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'odpt.Station:<operator ID>.<railway ID>.<station ID>'`. L'ID de la ligne est une chaîne au format `'odpt.Railway:<operator ID>.<railway ID>'`. La partie `'odpt.*:'` peut être omise. Pour plus de détails, consultez le [Public Transportation Open Data Center: API Specification](https://developer.odpt.org).
 **`options.trackingMode`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)<br>par défaut : `'position'` | Le mode de suivi initial. `'position'`, `'back'`, `'topback'`, `'front'`, `'topfront'`, `'helicopter'`, `'drone'` et `'bird'` sont pris en charge.
 **`options.zoom`**<br>[`number`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)<br>par défaut : `14` | Le niveau de zoom initial de la carte. S’il n’est pas spécifié, il sera par défaut `14`.
 
@@ -204,11 +205,11 @@ Renvoie l'inclinaison actuelle de la carte.
 
 ### **`getSelection()`**
 
-Renvoie l'ID du train ou du vol suivi, ou le tableau des ID des gares sélectionnées.
+Renvoie l'ID du train ou du vol suivi, le tableau des ID des gares sélectionnées ou l'ID de la ligne sélectionnée.
 
 #### Retours
 
-[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>` : l'identifiant du train ou du vol suivi, ou le tableau des identifiants des gares sélectionnées. L'ID du train est une chaîne au format `'<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'<operator ID>.<railway ID>.<station ID>'`.
+[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>` : l'identifiant du train ou du vol suivi, le tableau des identifiants des gares sélectionnées ou l'identifiant de la ligne sélectionnée. L'ID du train est une chaîne au format `'<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'<operator ID>.<railway ID>.<station ID>'`. L'ID de la ligne est une chaîne au format `'<operator ID>.<railway ID>'`.
 
 ---
 
@@ -436,11 +437,11 @@ Définit l'inclinaison de la carte. Équivalent à `jumpTo({pitch: pitch})`.
 
 ### **`setSelection(id)`**
 
-Définit l'ID du train ou du vol que vous souhaitez suivre, ou de la gare à sélectionner. L'ID du train est une chaîne au format `'odpt.Train:<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'odpt.FlightInformationArrival:<operator ID>.<airport ID>.<flight number>'` ou `'odpt.FlightInformationDeparture:<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'odpt.Station:<operator ID>.<railway ID>.<station ID>'`. La partie `'odpt.*:'` peut être omise. Pour plus de détails, consultez le [Public Transportation Open Data Center: API Specification](https://developer.odpt.org).
+Définit l'ID du train ou du vol que vous souhaitez suivre, ou de la gare ou de la ligne à sélectionner. L'ID du train est une chaîne au format `'odpt.Train:<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'odpt.FlightInformationArrival:<operator ID>.<airport ID>.<flight number>'` ou `'odpt.FlightInformationDeparture:<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'odpt.Station:<operator ID>.<railway ID>.<station ID>'`. L'ID de la ligne est une chaîne au format `'odpt.Railway:<operator ID>.<railway ID>'`. La partie `'odpt.*:'` peut être omise. Pour plus de détails, consultez le [Public Transportation Open Data Center: API Specification](https://developer.odpt.org).
 
 #### Paramètres
 
-**`id`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)) ID du train ou du vol à suivre, ou de la gare à sélectionner.
+**`id`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)) ID du train ou du vol à suivre, ou de la gare ou de la ligne à sélectionner.
 
 #### Retours
 
@@ -556,13 +557,13 @@ Déclenché lorsqu'un dispositif de pointage (généralement une souris) est enf
 
 ### **`deselection`**
 
-Déclenché lorsqu'un suivi de train ou d'avion est annulé ou que des gares sont désélectionnées.
+Déclenché lorsqu'un suivi de train ou d'avion est annulé ou que des gares ou une ligne sont désélectionnées.
 
 **Type** [`Object`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)
 
 #### Propriétés
 
-**`deselection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`) : L'ID du train ou du vol dont le suivi est annulé, ou le tableau des ID des gares désélectionnées. L'ID du train est une chaîne au format `'<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'<operator ID>.<railway ID>.<station ID>'`.
+**`deselection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`) : L'ID du train ou du vol dont le suivi est annulé, le tableau des ID des gares désélectionnées ou l'ID de la ligne désélectionnée. L'ID du train est une chaîne au format `'<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'<operator ID>.<railway ID>.<station ID>'`. L'ID de la ligne est une chaîne au format `'<operator ID>.<railway ID>'`.
 
 ---
 
@@ -769,13 +770,13 @@ Déclenché lorsqu'une interaction « glisser pour faire pivoter » démarre
 
 ### **`selection`**
 
-Déclenché lorsqu'un suivi de train ou d'avion est initié ou que des gares sont sélectionnées.
+Déclenché lorsqu'un suivi de train ou d'avion est initié ou que des gares ou une ligne sont sélectionnées.
 
 **Type** [`Object`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)
 
 #### Propriétés
 
-**`selection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`) : L'ID du train ou du vol dont le suivi est initié, ou le tableau des ID des gares sélectionnées. L'ID du train est une chaîne au format `'<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'<operator ID>.<railway ID>.<station ID>'`.
+**`selection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`) : L'ID du train ou du vol dont le suivi est initié, le tableau des ID des gares sélectionnées ou l'ID de la ligne sélectionnée. L'ID du train est une chaîne au format `'<operator ID>.<railway ID>.<train number>'`. L'ID de vol est une chaîne au format `'<operator ID>.<airport ID>.<flight number>'`. L'ID de la station est une chaîne au format `'<operator ID>.<railway ID>.<station ID>'`. L'ID de la ligne est une chaîne au format `'<operator ID>.<railway ID>'`.
 
 ---
 

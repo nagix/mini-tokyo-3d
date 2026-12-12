@@ -42,6 +42,10 @@ Nom | Description
 **`name.zh-Hans`** | Nom en chinois simplifié
 **`name.zh-Hant`** | Nom en chinois traditionnel
 
+### **`notificationModule`** ([`NotificationModuleInterface`](./notification-module.md))
+
+Un module à enregistrer auprès du contrôle de notification de la carte, afin que le plugin puisse afficher sa propre entrée dans la liste des notifications (par exemple, un bouton d'icône qui se développe pour afficher le contenu propre au plugin). S'il n'est pas spécifié, le plugin n'apparaîtra pas dans le contrôle de notification.
+
 ### **`searchModes`** ([`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`)
 
 Le plugin sera visible uniquement dans les modes de recherche spécifiés ici. `'none'`, `'edit'` et `'route'` sont pris en charge. S’il n’est pas spécifié, il sera visible lorsque le panneau de recherche n’est pas affiché.

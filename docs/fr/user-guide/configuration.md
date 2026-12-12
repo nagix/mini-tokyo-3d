@@ -66,4 +66,4 @@ Il suit le train ou l'avion cible, en modifiant de manière fluide et dynamique 
 
 <img :src="$withBase('/images/about-panel.jpg')" style="width: 490px;"> <img :src="$withBase('/images/info-icon.jpg')" style="width: 59px; vertical-align: top;">
 
-Cliquez ou appuyez sur le bouton de l'icône d'information pour afficher les informations sur l'application et les données. L'heure de la dernière mise à jour des données statiques et des données dynamiques est également affichée. Cliquez ou appuyez sur le bouton « x » dans le coin supérieur droit du panneau ou à l'extérieur du panneau pour fermer le panneau.
+Cliquez ou appuyez sur le bouton de l'icône d'information pour afficher les informations sur l'application et les données. L'heure de la dernière mise à jour des données statiques et des données dynamiques est également affichée. Cliquez ou appuyez sur « Crédits photo » pour afficher les crédits des photos miniatures des stations et des lignes affichées dans l'application. Cliquez ou appuyez sur le bouton « x » dans le coin supérieur droit du panneau ou à l'extérieur du panneau pour fermer le panneau.

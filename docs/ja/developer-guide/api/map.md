@@ -28,11 +28,12 @@ new Map(options: Object)
 **`options.lang`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | 言語を表す [IETF 言語タグ](https://ja.wikipedia.org/wiki/IETF言語タグ)。未指定の場合は、ブラウザのデフォルト言語が使われる。現在 `'ja'`, `'en'`, `'ko'`, `'zh-Hans'`, `'zh-Hant'`, `'th'`, `'ne'`, `'pt-BR'`, `'fr'`, `'es'`, `'de'` がサポートされている。サポートしていない言語が指定された場合は `'en'` が使われる
 **`options.modeControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>デフォルト: `true` | `true` の場合、表示モード切り替えボタンをマップに追加する
 **`options.navigationControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>デフォルト: `true` | `true` の場合、ナビゲーションボタンをマップに追加する
+**`options.notificationControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>デフォルト: `true` | `true` の場合、通知コントロール（現在遅延・運転見合わせが発生している路線の一覧など）をマップに追加する
 **`options.pitch`**<br>[`number`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)<br>デフォルト: `60` | 初期のマップの傾き。画面に対する地表面の角度（0〜85）で指定する。未指定の場合は、`60` に設定される
 **`options.plugins`**<br>[`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`PluginInterface`](./plugin.md)`>` | 追加するプラグインの配列。各プラグインは [PluginInterface](./plugin.md) を実装する必要がある
 **`options.searchControl`**<br>[`boolean`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)<br>デフォルト: `true` | `true` の場合、検索ボタンをマップに追加する
 **`options.secrets`**<br>[`Secrets`](./secrets.md) | データ取得に使用するアクセストークンを格納するオブジェクト
-**`options.selection`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | 追跡する列車またはフライトの ID、あるいは選択する駅の ID。列車 ID は`'odpt.Train:<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'odpt.FlightInformationArrival:<事業者ID>.<空港ID>.<フライト番号>'`または`'odpt.FlightInformationDeparture:<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'odpt.Station:<事業者ID>.<路線ID>.<駅ID>'`の形式で表される文字列。`'odpt.*:'`の部分は省略可。詳細は[公共交通オープンデータセンター API 仕様](https://developer.odpt.org)を参照のこと
+**`options.selection`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | 追跡する列車またはフライトの ID、あるいは選択する駅または路線の ID。列車 ID は`'odpt.Train:<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'odpt.FlightInformationArrival:<事業者ID>.<空港ID>.<フライト番号>'`または`'odpt.FlightInformationDeparture:<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'odpt.Station:<事業者ID>.<路線ID>.<駅ID>'`、路線 ID は`'odpt.Railway:<事業者ID>.<路線ID>'`の形式で表される文字列。`'odpt.*:'`の部分は省略可。詳細は[公共交通オープンデータセンター API 仕様](https://developer.odpt.org)を参照のこと
 **`options.trackingMode`**<br>[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)<br>デフォルト: `'position'` | 初期の追跡モードを指定する。`'position'`, `'back'`, `'topback'`, `'front'`, `'topfront'`, `'helicopter'`, `'drone'`, `'bird'` がサポートされている
 **`options.zoom`**<br>[`number`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number)<br>デフォルト: `14` | 初期のマップのズームレベル。未指定の場合は、`14` に設定される
 
@@ -204,11 +205,11 @@ new Map(options: Object)
 
 ### **`getSelection()`**
 
-追跡中の列車またはフライトの ID、あるいは選択中の駅の ID の配列を返します。
+追跡中の列車またはフライトの ID、選択中の駅の ID の配列、あるいは選択中の路線の ID を返します。
 
 #### 返り値
 
-[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`: 追跡中の列車またはフライトの ID。あるいは、選択中の駅の ID の配列。列車 ID は`'<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'<事業者ID>.<路線ID>.<駅ID>'`の形式で表される文字列
+[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`: 追跡中の列車またはフライトの ID。あるいは、選択中の駅の ID の配列、または選択中の路線の ID。列車 ID は`'<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'<事業者ID>.<路線ID>.<駅ID>'`、路線 ID は`'<事業者ID>.<路線ID>'`の形式で表される文字列
 
 ---
 
@@ -438,11 +439,11 @@ new Map(options: Object)
 
 ### **`setSelection(id)`**
 
-追跡する列車またはフライトの ID を設定します。列車 ID は`'odpt.Train:<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'odpt.FlightInformationArrival:<事業者ID>.<空港ID>.<フライト番号>'`または`'odpt.FlightInformationDeparture:<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'odpt.Station:<事業者ID>.<路線ID>.<駅ID>'`の形式で表される文字列です。`'odpt.*:'`の部分は省略可能です。詳細は[公共交通オープンデータセンター API 仕様](https://developer.odpt.org)を参照してください。
+追跡する列車またはフライトの ID、あるいは選択する駅または路線の ID を設定します。列車 ID は`'odpt.Train:<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'odpt.FlightInformationArrival:<事業者ID>.<空港ID>.<フライト番号>'`または`'odpt.FlightInformationDeparture:<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'odpt.Station:<事業者ID>.<路線ID>.<駅ID>'`、路線 ID は`'odpt.Railway:<事業者ID>.<路線ID>'`の形式で表される文字列です。`'odpt.*:'`の部分は省略可能です。詳細は[公共交通オープンデータセンター API 仕様](https://developer.odpt.org)を参照してください。
 
 #### パラメータ
 
-**`id`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)) 追跡する列車またはフライトの ID、あるいは選択する駅の ID
+**`id`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)) 追跡する列車またはフライトの ID、あるいは選択する駅または路線の ID
 
 #### 返り値
 
@@ -558,13 +559,13 @@ new Map(options: Object)
 
 ### **`deselection`**
 
-列車またはフライトの追跡が解除された時や、駅の選択が解除された時に発生します。
+列車またはフライトの追跡が解除された時や、駅または路線の選択が解除された時に発生します。
 
 **型** [`Object`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)
 
 #### プロパティ
 
-**`deselection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 追跡が解除された列車またはフライトの ID。あるいは、選択が解除された駅 ID の配列。列車 ID は`'<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'<事業者ID>.<路線ID>.<駅ID>'`の形式で表される文字列
+**`deselection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 追跡が解除された列車またはフライトの ID。あるいは、選択が解除された駅 ID の配列、または選択が解除された路線の ID。列車 ID は`'<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'<事業者ID>.<路線ID>.<駅ID>'`、路線 ID は`'<事業者ID>.<路線ID>'`の形式で表される文字列
 
 ---
 
@@ -771,13 +772,13 @@ new Map(options: Object)
 
 ### **`selection`**
 
-列車またはフライトの追跡が開始された時、あるいは駅が選択された時に発生します。
+列車またはフライトの追跡が開始された時、あるいは駅または路線が選択された時に発生します。
 
 **型** [`Object`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)
 
 #### プロパティ
 
-**`selection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 追跡が開始された列車またはフライトの ID。あるいは、選択された駅の ID の配列。列車 ID は`'<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'<事業者ID>.<路線ID>.<駅ID>'`の形式で表される文字列
+**`selection`** ([`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String) | [`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`): 追跡が開始された列車またはフライトの ID。あるいは、選択された駅の ID の配列、または選択された路線の ID。列車 ID は`'<事業者ID>.<路線ID>.<列車番号>'`、フライト ID は`'<事業者ID>.<空港ID>.<フライト番号>'`、駅 ID は`'<事業者ID>.<路線ID>.<駅ID>'`、路線 ID は`'<事業者ID>.<路線ID>'`の形式で表される文字列
 
 ---
 

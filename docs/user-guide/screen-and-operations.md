@@ -5,10 +5,11 @@
 <img :src="$withBase('/images/screen.jpg')" style="width: 659px;">
 
 1. **Date and Time**: See [Date and Time](#date-and-time)
-2. **Search Button**: See [Station Search](#station-search)
-3. **Navigation Buttons**: See [Zooming-In/Out](#zooming-in-out) and [Rotation and Tilting](#rotation-and-tilting)
-4. **Display Mode Switching Buttons**: See [Display Modes](./display-modes.md)
-5. **Configuration Buttons**: See [Configuration](./configuration.md)
+2. **Notification Control**: See [Notification Control](#notification-control)
+3. **Search Button**: See [Station Search](#station-search)
+4. **Navigation Buttons**: See [Zooming-In/Out](#zooming-in-out) and [Rotation and Tilting](#rotation-and-tilting)
+5. **Display Mode Switching Buttons**: See [Display Modes](./display-modes.md)
+6. **Configuration Buttons**: See [Configuration](./configuration.md)
 
 ## Panning
 
@@ -44,6 +45,14 @@ The current date and time is displayed at the top left of the screen. It shows t
 
 See [here](./display-modes.md#playback-mode) for details on Playback Mode.
 
+## Notification Control
+
+<img :src="$withBase('/images/notification.jpg')" style="width: 304px;">
+
+When one or more railways currently have a delay or suspension, a “Status” button appears at the top left of the screen. Click or tap the button to show the list of affected railways, along with their current status. Clicking or tapping on an item in the list moves the map to the affected section of that railway and closes the list. Click or tap the button again to close the list without selecting anything.
+
+Some plugins add their own buttons alongside this one; see [here](./plugins.md) for details.
+
 ## Displaying Detailed Information on Trains and Airplanes
 
 <img :src="$withBase('/images/train-details.jpg')" style="width: 216px;"> <img :src="$withBase('/images/flight-details.jpg')" style="width: 216px; vertical-align: top;">
@@ -55,6 +64,12 @@ Place the mouse pointer or tap on the train or airplane to display detailed info
 <img :src="$withBase('/images/station-details.jpg')" style="width: 216px;">
 
 Place the mouse pointer or tap on the station to display detailed information about it. Detailed information includes station photo, station names, and connecting line names. If a station has different names for different lines but is a single transfer station, the information will be displayed together.
+
+## Displaying Detailed Information on Railways
+
+<img :src="$withBase('/images/railway-details.jpg')" style="width: 216px;">
+
+Place the mouse pointer or tap on a railway line to display basic information about it, including the thumbnail photo, line color(s), and railway name.
 
 ## Tracking Trains and Airplanes
 
@@ -115,7 +130,7 @@ When you enter a part of the station name, a list of candidates will be displaye
 Trains, airplanes and layers will be temporarily hidden when the criteria entry panel or search result panel is displayed.
 
 ::: warning
-As of the version 4.1, there are some limitations: you can only specify the time of departure, and you can only search for the train of the day.
+As of the version 4.2, there are some limitations: you can only specify the time of departure, and you can only search for the train of the day.
 :::
 
 ## Displaying Station Exit Information
@@ -134,5 +149,17 @@ Icon | Description
 <img :src="$withBase('/images/elevator-icon.jpg')" style="width: 28px; vertical-align: top;">|Elevator
 
 ::: warning
-As of the version 4.1, only subway lines and underground stations are supported for displaying station exit information.
+As of the version 4.2, only subway lines and underground stations are supported for displaying station exit information.
 :::
+
+## Selecting Railways
+
+<img :src="$withBase('/images/railway-selection.jpg')" style="width: 400px;">
+
+When you click or tap on a railway line, the railway is selected, and the map moves, switches between overground and underground display as needed, and zooms to fit the railway (or, if the railway currently has a delay or suspension, the affected section). A panel is displayed at the bottom of the screen showing the list of the railway's stations, together with the stopping pattern of each train type (rapid, express, limited express, etc.) on connected colored lines. If the railway currently has a delay or suspension, its current status is also shown at the top of the panel. Click or tap on the “∨” icon to the right of the railway name to hide the panel's content, and click or tap on the “∧” icon to display it again. Clicking or tapping on the map where no railway exists will deselect the railway.
+
+## Delayed and Suspended Railway Sections
+
+<img :src="$withBase('/images/railway-status.jpg')" style="width: 300px;">
+
+When [Playback Mode](./display-modes.md#playback-mode) is off, sections of a railway that currently have a delay are highlighted on the map with an orange glow, and sections affected by a suspension are highlighted with a red glow. This is shown regardless of which train or flight is currently tracked, or which station or railway is currently selected.

@@ -5,10 +5,11 @@
 <img :src="$withBase('/images/screen.jpg')" style="width: 659px;">
 
 1. **Date et heure** : voir [Date et heure](#date-et-heure)
-2. **Bouton de recherche** : voir [Recherche de stations](#recherche-de-stations)
-3. **Boutons de navigation** : voir [Zoom avant/arrière](#zoom-avant-arriere) et [Rotation et inclinaison](#rotation-et-inclinaison)
-4. **Boutons de changement de mode d'affichage** : voir [Modes d'affichage](./display-modes.md)
-5. **Boutons de configuration** : Voir [Configuration](./configuration.md)
+2. **Contrôle de notification** : voir [Contrôle de notification](#controle-de-notification)
+3. **Bouton de recherche** : voir [Recherche de stations](#recherche-de-stations)
+4. **Boutons de navigation** : voir [Zoom avant/arrière](#zoom-avant-arriere) et [Rotation et inclinaison](#rotation-et-inclinaison)
+5. **Boutons de changement de mode d'affichage** : voir [Modes d'affichage](./display-modes.md)
+6. **Boutons de configuration** : voir [Configuration](./configuration.md)
 
 ## Panoramique
 
@@ -44,6 +45,14 @@ La date et l'heure actuelles sont affichées en haut à gauche de l'écran. L'he
 
 Voir [ici](./display-modes.md#mode-de-lecture) pour plus de détails sur le mode de lecture.
 
+## Contrôle de notification
+
+<img :src="$withBase('/images/notification.jpg')" style="width: 304px;">
+
+Lorsqu'une ou plusieurs lignes ont actuellement du retard ou sont suspendues, un bouton « Statut » apparaît en haut à gauche de l'écran. Cliquez ou appuyez sur le bouton pour afficher la liste des lignes concernées, ainsi que leur statut actuel. Cliquer ou appuyer sur un élément de la liste déplace la carte vers la section concernée de cette ligne et ferme la liste. Cliquez ou appuyez à nouveau sur le bouton pour fermer la liste sans rien sélectionner.
+
+Certains plugins ajoutent leurs propres boutons à côté de celui-ci ; voir [ici](./plugins.md) pour plus de détails.
+
 ## Affichage d'informations détaillées sur les trains et les avions
 
 <img :src="$withBase('/images/train-details.jpg')" style="width: 216px;"> <img :src="$withBase('/images/flight-details.jpg')" style="width: 216px; vertical-align: top;">
@@ -55,6 +64,12 @@ Placez le pointeur de la souris ou appuyez sur le train ou l'avion pour afficher
 <img :src="$withBase('/images/station-details.jpg')" style="width: 216px;">
 
 Placez le pointeur de la souris ou appuyez sur la station pour afficher des informations détaillées la concernant. Les informations détaillées incluent la photo de la station, les noms des stations et les noms des lignes de connexion. Si une station porte des noms différents pour différentes lignes mais constitue une seule station de transfert, les informations seront affichées ensemble.
+
+## Affichage d'informations détaillées sur les lignes
+
+<img :src="$withBase('/images/railway-details.jpg')" style="width: 216px;">
+
+Placez le pointeur de la souris ou appuyez sur une ligne de chemin de fer pour afficher des informations de base à son sujet, notamment sa photo miniature, sa couleur (ou ses couleurs) et le nom de la ligne.
 
 ## Suivi des trains et des avions
 
@@ -115,7 +130,7 @@ Lorsque vous saisissez une partie du nom de la station, une liste de candidats s
 Les trains, les avions et les couches seront temporairement masqués lorsque le panneau de saisie des critères ou le panneau des résultats de recherche sera affiché.
 
 ::: warning Avertissement
-Depuis la version 4.1, il y a quelques limitations : vous pouvez uniquement préciser l'heure de départ, et vous pouvez uniquement rechercher le train du jour.
+Depuis la version 4.2, il y a quelques limitations : vous pouvez uniquement préciser l'heure de départ, et vous pouvez uniquement rechercher le train du jour.
 :::
 
 ## Affichage des informations de sortie de station
@@ -134,5 +149,16 @@ Icône | Description
 <img :src="$withBase('/images/elevator-icon.jpg')" style="width: 28px; vertical-align: top;">|Ascenseur
 
 ::: warning Avertissement
-Depuis la version 4.1, seules les lignes et stations de métro sont prises en charge pour l'affichage des informations de sortie des stations.
+Depuis la version 4.2, seules les lignes et stations de métro sont prises en charge pour l'affichage des informations de sortie des stations.
 :::
+## Sélection des lignes
+
+<img :src="$withBase('/images/railway-selection.jpg')" style="width: 400px;">
+
+Lorsque vous cliquez ou appuyez sur une ligne de chemin de fer, la ligne est sélectionnée, et la carte se déplace, bascule entre l'affichage en surface et en souterrain si nécessaire, et effectue un zoom pour cadrer la ligne (ou, si la ligne a actuellement du retard ou est suspendue, la section concernée). Un panneau s'affiche en bas de l'écran, montrant la liste des gares de la ligne, ainsi que le schéma d'arrêt de chaque type de train (rapide, express, express limité, etc.) sur des lignes colorées reliées. Si la ligne a actuellement du retard ou est suspendue, son statut actuel est également affiché en haut du panneau. Cliquez ou appuyez sur l'icône « ∨ » à droite du nom de la ligne pour masquer le contenu du panneau, et cliquez ou appuyez sur l'icône « ∧ » pour l'afficher à nouveau. Cliquer ou appuyer sur la carte là où aucune ligne n'existe désélectionnera la ligne.
+
+## Sections de ligne retardées ou suspendues
+
+<img :src="$withBase('/images/railway-status.jpg')" style="width: 300px;">
+
+Lorsque [le mode Lecture](./display-modes.md#mode-de-lecture) est désactivé, les sections d'une ligne qui ont actuellement du retard sont mises en évidence sur la carte par une lueur orange, et les sections affectées par une suspension sont mises en évidence par une lueur rouge. Cela s'affiche indépendamment du train ou du vol actuellement suivi, ou de la gare ou de la ligne actuellement sélectionnée.

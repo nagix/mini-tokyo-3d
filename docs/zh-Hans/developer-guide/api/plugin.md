@@ -42,6 +42,10 @@
 **`name.zh-Hans`** | 简体中文名称
 **`name.zh-Hant`** | 繁体中文名称
 
+### **`notificationModule`** ([`NotificationModuleInterface`](./notification-module.md))
+
+要注册到地图通知控件的模块，使插件能够在通知列表中显示自己的条目（例如展开后显示插件自身内容的图标按钮）。省略时，插件不会出现在通知控件中。
+
 ### **`searchModes`** ([`Array`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)`<`[`string`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)`>`)
 
 插件只在此处指定的搜索模式下可见。支持 `'none'`、`'edit'` 和 `'route'`。省略时，插件在搜索面板未显示时可见。
