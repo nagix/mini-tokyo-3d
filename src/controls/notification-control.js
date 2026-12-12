@@ -7,6 +7,10 @@ const MIN_HEIGHT = 74;
 // margin + 11px label) plus .notification-buttons' own margin-bottom (9),
 // and .notification-module's own padding (1+1) - see mini-tokyo-3d.css.
 const CHROME_HEIGHT = 84;
+// Deselected size: always explicit, so that it can be transitioned.
+const ITEM_WIDTH = 39;
+const ITEM_GAP = 10;
+const SIDE_PADDING = 10;
 
 // A row of module buttons (conforming to NotificationModuleInterface - see
 // add() below). At most one module is expanded (selected) at a time, but
@@ -89,6 +93,7 @@ export default class {
         me._element = createElement('div', {className: 'notification-ctrl'}, me._container);
         me._buttons = createElement('div', {className: 'notification-buttons'}, me._element);
         me._body = createElement('div', {className: 'notification-body'}, me._element);
+        me._element.style.height = `${MIN_HEIGHT}px`;
 
         for (const module of me._modules.values()) {
             me._buildModule(module);
@@ -170,7 +175,7 @@ export default class {
         content.style.display = 'block';
         me._element.classList.add('selected');
         me._element.style.width = `${module.width}px`;
-        me._updateHeight();
+        me._updateHeight(true);
         if (typeof module.onSelect === 'function') {
             // Guarded so a stale reference the module held onto past its own
             // onDeselect() can't deselect a different module that took its place.
@@ -194,25 +199,50 @@ export default class {
             {button, content} = me._ui.get(id);
 
         delete me._selected;
+        delete me._height;
         button.classList.remove('notification-button-selected');
         content.style.display = 'none';
         me._element.classList.remove('selected');
-        me._element.style.width = '';
-        me._element.style.height = '';
+        me._applyClosedSize();
         if (typeof module.onDeselect === 'function') {
             module.onDeselect();
         }
     }
 
-    _updateHeight() {
+    _applyClosedSize() {
+        const me = this,
+            count = [...me._modules.values()].filter(module => module.visible).length;
+
+        me._element.style.width = `${SIDE_PADDING * 2 + ITEM_WIDTH * count + ITEM_GAP * Math.max(count - 1, 0)}px`;
+        me._element.style.height = `${MIN_HEIGHT}px`;
+    }
+
+    // Updates that must follow immediately (e.g. resizing) pass no animate.
+    _updateHeight(animate) {
         const me = this,
             module = me._modules.get(me._selected),
             mapRect = me._container.closest('.mapboxgl-map').getBoundingClientRect(),
             top = me._element.getBoundingClientRect().top,
             available = mapRect.bottom - BOTTOM_MARGIN - top,
-            desired = module.height + CHROME_HEIGHT;
+            desired = module.height + CHROME_HEIGHT,
+            height = `${Math.max(MIN_HEIGHT, Math.min(desired, available))}px`,
+            element = me._element;
 
-        me._element.style.height = `${Math.max(MIN_HEIGHT, Math.min(desired, available))}px`;
+        // Skipped so as not to cut short a running transition
+        if (!animate && height === me._height) {
+            return;
+        }
+        me._height = height;
+
+        if (animate) {
+            element.style.height = height;
+        } else {
+            element.classList.add('no-transition');
+            element.style.height = height;
+            // Forces a reflow while the transition is disabled
+            element.getBoundingClientRect();
+            element.classList.remove('no-transition');
+        }
     }
 
     _refreshModule(module) {
@@ -255,7 +285,9 @@ export default class {
 
         me._container.style.display = anyVisible ? 'block' : 'none';
         if (me._selected) {
-            me._updateHeight();
+            me._updateHeight(true);
+        } else {
+            me._applyClosedSize();
         }
     }
 

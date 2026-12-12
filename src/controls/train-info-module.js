@@ -5,6 +5,7 @@ import triangleExclamationSvg from '@fortawesome/fontawesome-free/svgs/solid/tri
 // long it pauses at each end before scrolling again.
 const MARQUEE_SPEED = 40; // pixels per second
 const MARQUEE_PAUSE = 3; // seconds
+const RESIZE_DELAY = 100; // milliseconds
 
 // Shows the list of railways currently carrying a non-empty "status" (set by
 // Map#refreshRealtimeTrainData from trainInfoData). Implements
@@ -45,6 +46,26 @@ export default class {
         // distance and duration depend on that line's own overflow amount, so
         // a single static rule can't cover every line.
         me._style = createElement('style', {}, container);
+
+        // Measures the marquees again once the list width settles
+        me._resizeObserver = new ResizeObserver(() => {
+            clearTimeout(me._resizeTimer);
+            if (me._selected) {
+                me._resizeTimer = setTimeout(() => {
+                    if (me._selected && me._list.clientWidth !== me._measuredWidth) {
+                        me._setupMarquee();
+                    }
+                }, RESIZE_DELAY);
+            }
+        });
+        me._resizeObserver.observe(me._list);
+    }
+
+    onRemove() {
+        const me = this;
+
+        clearTimeout(me._resizeTimer);
+        me._resizeObserver.disconnect();
     }
 
     onSelect(deselect) {
@@ -52,11 +73,13 @@ export default class {
 
         me._selected = true;
         me._deselect = deselect;
-        me._setupMarquee();
     }
 
     onDeselect() {
         const me = this;
+
+        clearTimeout(me._resizeTimer);
+        delete me._measuredWidth;
 
         me._selected = false;
         delete me._deselect;
@@ -72,6 +95,7 @@ export default class {
     _setupMarquee(root) {
         const me = this;
 
+        me._measuredWidth = me._list.clientWidth;
         for (const outer of (root || me._list).querySelectorAll('[data-marquee-id]')) {
             const inner = outer.firstElementChild,
                 overflow = inner.scrollWidth - outer.clientWidth,
