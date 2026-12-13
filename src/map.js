@@ -1249,7 +1249,7 @@ export default class extends Evented {
             pendingTapPoint = undefined;
 
             me.markObject(object, {lngLat: e.lngLat});
-            me.trackObject(object);
+            me.trackObject(object, {lngLat: e.lngLat});
 
             // For development
             console.log(e.lngLat);
@@ -3438,7 +3438,7 @@ export default class extends Evented {
         map.triggerRepaint();
     }
 
-    trackObject(object, {ranges} = {}) {
+    trackObject(object, {ranges, lngLat} = {}) {
         const me = this,
             {searchMode, lang, map, trackedObject, trafficLayer, lastCameraParams, sharePanel, detailPanel} = me;
 
@@ -3509,6 +3509,7 @@ export default class extends Evented {
             me.trackedObject = object;
 
             if (isVehicle(object)) {
+                delete lastCameraParams.center;
                 me.updateObjectPosition(object);
                 me.updateBaseZoom();
                 me.updateTrackingParams(true);
@@ -3594,7 +3595,11 @@ export default class extends Evented {
                 const coords = rangeCoords.length ? rangeCoords : object.stoppingStations.map(({coord}) => coord),
                     bounds = helpersMapbox.getBounds(coords);
 
-                lastCameraParams.center = bounds.getCenter();
+                if (lngLat) {
+                    lastCameraParams.center = lngLat;
+                } else if (!lastCameraParams.center) {
+                    lastCameraParams.center = map.getCenter();
+                }
                 me._setViewMode(object.altitude < 0 ? 'underground' : 'ground');
                 map.fitBounds(bounds, {
                     bearing: map.getBearing(),
