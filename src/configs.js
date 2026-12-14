@@ -3,10 +3,10 @@ const ODPT_API_URL = 'https://api.odpt.org/api/v4/';
 const CHALLENGE_API_URL = 'https://api-challenge.odpt.org/api/v4/';
 
 // mini-tokyo aggregator endpoints used to build the default data sources
-const TID_URL = 'https://mini-tokyo.appspot.com/tid';
-const TRAIN_INFO_URL = 'https://mini-tokyo.appspot.com/traininfo';
-const ATIS_URL = 'https://mini-tokyo.appspot.com/atisinfo';
-const FLIGHT_URL = 'https://mini-tokyo.appspot.com/flight';
+const TID_URL = 'https://api.minitokyo3d.com/tid';
+const TRAIN_INFO_URL = 'https://api.minitokyo3d.com/traininfo';
+const ATIS_URL = 'https://api.minitokyo3d.com/atisinfo';
+const FLIGHT_URL = 'https://api.minitokyo3d.com/flight';
 
 // Operators whose train positions are fetched directly from ODPT
 const ODPT_OPERATORS_FOR_TRAIN = [
