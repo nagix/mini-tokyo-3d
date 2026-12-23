@@ -28,7 +28,7 @@ export default class {
     constructor(params, refs) {
         const me = this,
             fromTimetable = params instanceof TrainTimetable,
-            {r, y, d, os, ds, ts, fs, nm, v, ad, delay, carComposition} = params;
+            {r, y, d, os, ds, ts, fs, nm, v, ad, model, delay, carComposition} = params;
 
         /**
          * Object type.
@@ -130,6 +130,14 @@ export default class {
             me.ad = ad;
         }
 
+        if (model) {
+            /**
+             * 3D model which replaces the cars.
+             * @type {Object}
+             */
+            me.model = model;
+        }
+
         const railway = me.r;
 
         /**
@@ -162,7 +170,7 @@ export default class {
     update(params, refs) {
         const me = this,
             {os: _os, ds: _ds} = me,
-            {y, os, ds, ts, fs, v, ad, delay, carComposition} = params,
+            {y, os, ds, ts, fs, v, ad, model, delay, carComposition} = params,
             stations = refs.stations;
 
         if (y) {
@@ -221,6 +229,9 @@ export default class {
         }
         if (ad) {
             me.ad = ad;
+        }
+        if (model) {
+            me.model = model;
         }
         if (!isNaN(delay)) {
             me.delay = delay;

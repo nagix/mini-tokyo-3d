@@ -357,3 +357,17 @@ export function getLang(lang) {
     }
     return normalizeLang(lang) || 'en';
 }
+
+/**
+ * Returns a key which identifies the appearance of a 3D model, regardless of the
+ * property order or whether the default values are specified.
+ * @param {Object} model - Model parameters
+ * @returns {string} Key, or undefined if no model is given
+ */
+export function getModelKey(model) {
+    if (model) {
+        const {url, scale = 1, rotation = [0, 0, 0], offset = [0, 0, 0]} = model;
+
+        return JSON.stringify([url, scale, rotation, offset]);
+    }
+}

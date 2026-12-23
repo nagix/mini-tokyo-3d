@@ -2748,7 +2748,7 @@ export default class extends Evented {
             realtimeTrains.clear();
 
             for (const trainRef of trainData) {
-                const {id, r, n, y, d, os, ds, ts, fs, v, ad, delay, carComposition} = trainRef,
+                const {id, r, n, y, d, os, ds, ts, fs, v, ad, model, delay, carComposition} = trainRef,
                     aliasId = id.replace('.Marunouchi.', '.MarunouchiBranch.');
 
                 if (trainRef.date > (me.lastDynamicUpdate[trainRef.o] || '')) {
@@ -2768,6 +2768,7 @@ export default class extends Evented {
                         (ds && activeTrain.ds && ds[0] !== activeTrain.ds[0].id) ||
                         (v && v !== (activeTrain.v || {}).id) ||
                         (ad && !activeTrain.ad) ||
+                        helpers.getModelKey(model) !== helpers.getModelKey(activeTrain.model) ||
                         (!isNaN(carComposition) && carComposition !== activeTrain.carComposition) ||
                         (!isNaN(delay) && delay !== activeTrain.delay)) {
                         marked = me.markedObject === activeTrain;
@@ -2793,7 +2794,7 @@ export default class extends Evented {
                     for (const timetable of timetables) {
                         const train = new Train(timetable);
 
-                        train.update({y, os, ds, v, ad, delay, carComposition}, dataReferences);
+                        train.update({y, os, ds, v, ad, model, delay, carComposition}, dataReferences);
                         if (timetable.start + (delay || 0) <= now && now <= timetable.end + (delay || 0)) {
                             me.trainStart(train, {marked, tracked});
                         } else {
@@ -2818,7 +2819,7 @@ export default class extends Evented {
                 }
 
                 // Start train without timetable
-                me.trainStart(new Train({id, r, n, y, d, os, ds, ts, fs, delay, carComposition}, dataReferences));
+                me.trainStart(new Train({id, r, n, y, d, os, ds, ts, fs, model, delay, carComposition}, dataReferences));
             }
 
             // Stop trains if they are no longer active

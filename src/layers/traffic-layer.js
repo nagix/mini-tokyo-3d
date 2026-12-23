@@ -2,9 +2,11 @@ import animation from '../animation';
 import configs from '../configs';
 import ComputeRenderer from '../gpgpu/compute-renderer';
 import GlowPipeline from './glow/glow-pipeline';
-import {lerp} from '../helpers/helpers';
+import {getModelKey, lerp} from '../helpers/helpers';
 import {hasDarkBackground} from '../helpers/helpers-mapbox';
 import MeshSet from '../mesh-set';
+import loadModel from '../mesh-set/model-loader';
+import ModelMeshSet from '../mesh-set/model-mesh-set';
 import {Point} from 'mapbox-gl';
 import {Color, Scene, Vector3, WebGLRenderTarget} from 'three';
 
@@ -12,6 +14,7 @@ const MAX_UG_CARS = 1000;
 const MAX_OG_CARS = 2500;
 const MAX_AIRCRAFTS = 200;
 const MAX_BUSES = 4000;
+const MAX_MODEL_OBJECTS = 100;
 
 export default class {
 
@@ -22,6 +25,8 @@ export default class {
         me.type = 'three';
         me.lightColor = 'white';
         me.objects = new Map();
+        me.modelSets = new Map();
+        me.modelInstances = new Map();
         me.glowPipeline = new GlowPipeline();
         me.markedInstanceID = -1;
         me.trackedInstanceID = -1;
@@ -102,6 +107,14 @@ export default class {
         glowPipeline.remove(me.ogCarMeshSet.getOutlineMesh());
         glowPipeline.remove(me.aircraftMeshSet.getOutlineMesh());
         glowPipeline.remove(me.busMeshSet.getOutlineMesh());
+        for (const meshSet of me.modelSets.values()) {
+            if (meshSet) {
+                glowPipeline.remove(meshSet.getOutlineMesh());
+                meshSet.dispose();
+            }
+        }
+        me.modelSets.clear();
+        me.modelInstances.clear();
         glowPipeline.dispose();
 
         me.computeRenderer.dispose();
@@ -127,10 +140,19 @@ export default class {
         me.ogCarMeshSet.setTextures(textures);
         me.aircraftMeshSet.setTextures(textures);
         me.busMeshSet.setTextures(textures);
+        for (const meshSet of me.modelSets.values()) {
+            if (meshSet) {
+                const {dtObject, uniforms} = me.computeRenderer;
+
+                meshSet.setTextures(textures, dtObject.uintTexture, uniforms.timeOffset.value);
+            }
+        }
 
         if (me.needsUpdateInstances) {
             // Reassign object instances into mesh sets based on type and altitude
             const [ugCarInstanceIDs, ogCarInstanceIDs, aircraftInstanceIDs, busInstanceIDs] = me.computeRenderer.getInstanceIDs(context);
+
+            me.setModelInstanceIDs([ugCarInstanceIDs, ogCarInstanceIDs]);
 
             me.ugCarMeshSet.setInstanceIDs(ugCarInstanceIDs);
             me.ogCarMeshSet.setInstanceIDs(ogCarInstanceIDs);
@@ -175,6 +197,11 @@ export default class {
         me.ogCarMeshSet.refreshCameraParams(cameraParams);
         me.aircraftMeshSet.refreshCameraParams(cameraParams);
         me.busMeshSet.refreshCameraParams(cameraParams);
+        for (const meshSet of me.modelSets.values()) {
+            if (meshSet) {
+                meshSet.refreshCameraParams(cameraParams);
+            }
+        }
     }
 
     setMode(viewMode, searchMode) {
@@ -261,6 +288,12 @@ export default class {
         const instanceID = object.instanceID = me.computeRenderer.addInstance(objectType, routeIndex, colorIndex, sectionIndex, nextSectionIndex, delay);
 
         me.objects.set(instanceID, object);
+        if (object.model && object.model.url) {
+            me.modelInstances.set(instanceID, {
+                key: me.loadModelSet(object.model),
+                reverse: object.direction < 0
+            });
+        }
         Object.assign(object, me.getObjectPosition(object));
         me.needsUpdateInstances = true;
     }
@@ -299,6 +332,7 @@ export default class {
             me.objects.delete(instanceID);
             delete object.instanceID;
             return me.computeRenderer.removeInstance(instanceID).then(() => {
+                me.modelInstances.delete(instanceID);
                 if (colorGroupIndex !== undefined) {
                     me.computeRenderer.removeColorGroup(colorGroupIndex);
                     delete object.colorGroupIndex;
@@ -307,6 +341,67 @@ export default class {
             });
         }
         return Promise.resolve();
+    }
+
+    loadModelSet(model) {
+        const me = this,
+            {url} = model,
+            key = getModelKey(model);
+
+        if (!me.modelSets.has(key)) {
+            // The boxes are shown while loading, and stay if it fails
+            me.modelSets.set(key, null);
+            loadModel(model).then(data => {
+                const map = me.map,
+                    meshSet = new ModelMeshSet(data, MAX_MODEL_OBJECTS, {
+                        zoom: map.getZoom(),
+                        cameraZ: map.map.getFreeCameraOptions().position.z,
+                        modelScale: map.getModelScale()
+                    });
+
+                meshSet.setMarkedInstanceID(me.markedInstanceID);
+                meshSet.setTrackedInstanceID(me.trackedInstanceID);
+                me.context.scene.add(meshSet.getMesh());
+                me.ogPickingScene.add(meshSet.getPickingMesh());
+                me.glowPipeline.add(meshSet.getOutlineMesh());
+                me.modelSets.set(key, meshSet);
+                me.needsUpdateInstances = true;
+            }).catch(error => {
+                console.warn(`Failed to load the model: ${url}`, error);
+            });
+        }
+        return key;
+    }
+
+    // Moves the instances which have a loaded model out of the car ID lists
+    setModelInstanceIDs(carInstanceIDs) {
+        const me = this,
+            isReverse = id => me.modelInstances.get(id).reverse;
+
+        for (const [key, meshSet] of me.modelSets) {
+            if (!meshSet) {
+                continue;
+            }
+
+            const ids = {body: [], outline: []};
+
+            for (const carIDs of carInstanceIDs) {
+                for (const kind of ['body', 'outline']) {
+                    carIDs[kind] = carIDs[kind].filter(id => {
+                        const instance = me.modelInstances.get(id);
+
+                        if (!instance || instance.key !== key) {
+                            return true;
+                        }
+                        if (ids[kind].length < (kind === 'body' ? MAX_MODEL_OBJECTS : 2)) {
+                            ids[kind].push(id);
+                        }
+                        return false;
+                    });
+                }
+            }
+            meshSet.setInstanceIDs(ids, isReverse);
+        }
     }
 
     // setScissor(+Test) is required alongside setViewport: a scene's
@@ -375,6 +470,11 @@ export default class {
         me.ogCarMeshSet.setMarkedInstanceID(instanceID);
         me.aircraftMeshSet.setMarkedInstanceID(instanceID);
         me.busMeshSet.setMarkedInstanceID(instanceID);
+        for (const meshSet of me.modelSets.values()) {
+            if (meshSet) {
+                meshSet.setMarkedInstanceID(instanceID);
+            }
+        }
         me.markedInstanceID = instanceID;
         me.needsUpdateInstances = true;
     }
@@ -388,6 +488,11 @@ export default class {
         me.ogCarMeshSet.setTrackedInstanceID(instanceID);
         me.aircraftMeshSet.setTrackedInstanceID(instanceID);
         me.busMeshSet.setTrackedInstanceID(instanceID);
+        for (const meshSet of me.modelSets.values()) {
+            if (meshSet) {
+                meshSet.setTrackedInstanceID(instanceID);
+            }
+        }
         me.trackedInstanceID = instanceID;
         me.needsUpdateInstances = true;
     }
